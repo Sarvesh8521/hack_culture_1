@@ -1,0 +1,9 @@
+adaption>=0.20
+transformers
+torch
+peft
+accelerate
+huggingface_hub
+kagglehub
+fastapi
+uvicorn

@@ -7,10 +7,10 @@ from pii import make_prompt, parse, regex_extract
 app = FastAPI(title="BharatPII redaction API")
 ADAPTER = os.getenv("ADAPTER_DIR")
 if ADAPTER:
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoModelForImageTextToText, AutoTokenizer
     from peft import PeftModel
     tok = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-4B")
-    model = PeftModel.from_pretrained(AutoModelForCausalLM.from_pretrained("Qwen/Qwen3.5-4B"), ADAPTER).eval()
+    model = PeftModel.from_pretrained(AutoModelForImageTextToText.from_pretrained("Qwen/Qwen3.5-4B"), ADAPTER).eval()
 
 class Req(BaseModel):
     text: str

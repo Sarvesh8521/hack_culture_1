@@ -3,3 +3,5 @@ checkpoint.tgz
 release/
 .env
 __pycache__/
+
+checkpoint.zip

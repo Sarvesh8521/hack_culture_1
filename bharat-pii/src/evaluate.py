@@ -1,6 +1,6 @@
 """usage (Kaggle GPU): python src/evaluate.py <adapter_dir>   -> results.json"""
 import csv, json, sys, torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForImageTextToText, AutoTokenizer
 from peft import PeftModel
 from pii import parse, score, regex_extract
 
@@ -8,7 +8,7 @@ BASE = "Qwen/Qwen3.5-4B"
 rows = list(csv.DictReader(open("data/test.csv", encoding="utf-8")))
 gold = [parse(r["completion"]) for r in rows]
 tok = AutoTokenizer.from_pretrained(BASE); tok.padding_side = "left"
-model = AutoModelForCausalLM.from_pretrained(BASE, dtype="auto", device_map="auto").eval()
+model = AutoModelForImageTextToText.from_pretrained(BASE, dtype="auto", device_map="auto").eval()
 
 def run(m):
     out = []
@@ -22,7 +22,12 @@ def run(m):
     return out
 
 base_out = run(model)
-tuned_out = run(PeftModel.from_pretrained(model, sys.argv[1]).eval())
+tuned = PeftModel.from_pretrained(model, sys.argv[1]).eval()
+b = [p for n, p in tuned.named_parameters() if "lora_B" in n]
+dead = sum(not bool(p.any()) for p in b)
+print("LoRA layers:", len(b), "not loaded:", dead)
+if not b or dead > 0.05 * len(b): sys.exit("Adapter did not load correctly")
+tuned_out = run(tuned)
 if base_out == tuned_out: sys.exit("Adapter had NO effect: it did not load. Do not report these numbers.")
 res = {"regex": score(gold, [regex_extract(r["text"]) for r in rows]),
        "base": score(gold, [parse(o) for o in base_out]),

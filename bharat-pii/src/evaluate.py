@@ -4,7 +4,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 from pii import parse, score, regex_extract
 
-BASE = "Qwen/Qwen3.5-0.8B"
+BASE = "Qwen/Qwen3.5-4B"
 rows = list(csv.DictReader(open("data/test.csv", encoding="utf-8")))
 gold = [parse(r["completion"]) for r in rows]
 tok = AutoTokenizer.from_pretrained(BASE); tok.padding_side = "left"

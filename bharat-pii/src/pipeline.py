@@ -32,7 +32,7 @@ else:
         ds = client.datasets.upload_file(path, processing_mode="raw",
                                          column_mapping={"prompt":"prompt","completion":"completion"})
         client.datasets.wait_for_completion(ds.dataset_id)
-        run = client.autoscientist.create(dataset_id=ds.dataset_id, model="Qwen/Qwen3.5-0.8B")
+        run = client.autoscientist.create(dataset_id=ds.dataset_id, model="Qwen/Qwen3.5-4B")
         print("run id:", run.id)
         run = client.autoscientist.wait_for_completion(run.id)
         print(run.status, run.best_win_rate, getattr(run, "error", None))

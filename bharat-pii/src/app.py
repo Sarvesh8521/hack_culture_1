@@ -9,8 +9,8 @@ ADAPTER = os.getenv("ADAPTER_DIR")
 if ADAPTER:
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from peft import PeftModel
-    tok = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-0.8B")
-    model = PeftModel.from_pretrained(AutoModelForCausalLM.from_pretrained("Qwen/Qwen3.5-0.8B"), ADAPTER).eval()
+    tok = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-4B")
+    model = PeftModel.from_pretrained(AutoModelForCausalLM.from_pretrained("Qwen/Qwen3.5-4B"), ADAPTER).eval()
 
 class Req(BaseModel):
     text: str

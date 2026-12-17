@@ -3,7 +3,12 @@
 A 4B model that finds Aadhaar, PAN, UPI, phone, bank and other identifiers in English, Hinglish and Hindi text, so teams can redact data before it reaches logs, analytics or a third-party LLM. Built for the Adaptive Intelligence Challenge. Most DPDP Act duties apply from 13 May 2027.
 
 ## Results (500 held-out rows, phrasings never seen in training)
-{{RESULTS}}
+| System | F1 | Precision | Recall | Exact match | Valid JSON |
+|---|---|---|---|---|---|
+| Regex rules | 0.8145 | 0.767 | 0.8682 | 0.438 | 1.0 |
+| Base Qwen3.5-4B | 0.5597 | 0.6682 | 0.4816 | 0.396 | 0.986 |
+| BharatPII (tuned) | 0.8708 | 0.8757 | 0.8659 | 0.794 | 1.0 |
+
 
 ## Data
 3,000 train / 200 dev / 500 test, fully synthetic with exact labels. Every Aadhaar has an invalid Verhoeff check digit. Hard negatives (order IDs, AWB and ticket numbers) look like identifiers but are not.

@@ -1,0 +1,62 @@
+{
+  "regex": {
+    "n": 500,
+    "precision": 0.767,
+    "recall": 0.8682,
+    "f1": 0.8145,
+    "exact_match": 0.438,
+    "valid_json": 1.0,
+    "per_type_f1": {
+      "PERSON_NAME": 0.0,
+      "AADHAAR": 0.4381,
+      "PAN": 1.0,
+      "PHONE": 1.0,
+      "EMAIL": 1.0,
+      "UPI_ID": 1.0,
+      "IFSC": 1.0,
+      "BANK_ACCOUNT": 0.8228,
+      "VOTER_ID": 1.0,
+      "VEHICLE_REG": 1.0
+    }
+  },
+  "base": {
+    "n": 500,
+    "precision": 0.6682,
+    "recall": 0.4816,
+    "f1": 0.5597,
+    "exact_match": 0.396,
+    "valid_json": 0.986,
+    "per_type_f1": {
+      "PERSON_NAME": 0.88,
+      "AADHAAR": 0.7463,
+      "PAN": 0.3269,
+      "PHONE": 0.5546,
+      "EMAIL": 0.7287,
+      "UPI_ID": 0.4031,
+      "IFSC": 0.3248,
+      "BANK_ACCOUNT": 0.0619,
+      "VOTER_ID": 0.6165,
+      "VEHICLE_REG": 0.3542
+    }
+  },
+  "tuned": {
+    "n": 500,
+    "precision": 0.8757,
+    "recall": 0.8659,
+    "f1": 0.8708,
+    "exact_match": 0.794,
+    "valid_json": 1.0,
+    "per_type_f1": {
+      "PERSON_NAME": 0.9667,
+      "AADHAAR": 0.8901,
+      "PAN": 0.3429,
+      "PHONE": 0.9024,
+      "EMAIL": 0.9247,
+      "UPI_ID": 0.932,
+      "IFSC": 0.9948,
+      "BANK_ACCOUNT": 0.795,
+      "VOTER_ID": 0.9891,
+      "VEHICLE_REG": 0.7429
+    }
+  }
+}
